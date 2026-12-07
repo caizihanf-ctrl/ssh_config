@@ -7,50 +7,6 @@ Host myserverk
     ServerAliveInterval 30
     ServerAliveCountMax 3
 
-Host chicken
-    HostName 2404:8c80:85:8001::126
-    User root
-    Port 22
-    IdentityFile ~/.ssh/arch
-    IdentitiesOnly yes
-    PubkeyAuthentication yes
-    AddressFamily inet6
-    ProxyCommand ssh -F ~/.ssh/config myserverk nc -X 5 -x 127.0.0.1:40000 %h %p
-    ServerAliveInterval 30
-    ServerAliveCountMax 3
-
-Host chicken-t
-    HostName fd7a:115c:a1e0::2501:1e96
-    User root
-    Port 22
-    IdentityFile ~/.ssh/arch
-    IdentitiesOnly yes
-    PubkeyAuthentication yes
-    AddressFamily inet6
-    ProxyCommand ssh -F ~/.ssh/config myserverk nc -X 5 -x 127.0.0.1:40000 %h %p
-    ServerAliveInterval 30
-    ServerAliveCountMax 3
-
-Host N1
-    HostName 192.168.31.252
-    User root
-    Port 22
-    IdentityFile ~/.ssh/arch
-    IdentitiesOnly yes
-    PubkeyAuthentication yes
-    ServerAliveInterval 30
-    ServerAliveCountMax 3
-
-Host N1-t
-    HostName 100.84.30.72
-    User root
-    Port 22
-    IdentityFile ~/.ssh/arch
-    IdentitiesOnly yes
-    PubkeyAuthentication yes
-    ServerAliveInterval 30
-    ServerAliveCountMax 3
-
 Host myserverj
     HostName 14.137.244.228
     User root
@@ -62,7 +18,7 @@ Host myserverj
     ServerAliveCountMax 3
 
 Host openwrt
-    HostName 192.168.6.1
+    HostName openwrt.tailef319f.ts.net
     User root
     Port 22
     IdentityFile ~/.ssh/arch
@@ -70,6 +26,9 @@ Host openwrt
     PubkeyAuthentication yes
     ServerAliveInterval 30
     ServerAliveCountMax 3
+    HostKeyAlias 100.77.33.28
+    ProxyCommand /usr/bin/python3 /home/cc/.ssh/resolve-device.py %h %p
+
 
  Host openwrt-t
     HostName 100.77.33.28
@@ -82,7 +41,7 @@ Host openwrt
     ServerAliveCountMax 3   
 
 Host iStoreOS
-    HostName 192.168.110.22
+    HostName istoreos.tailef319f.ts.net
     User root
     Port 22
     IdentityFile ~/.ssh/arch
@@ -90,9 +49,12 @@ Host iStoreOS
     PubkeyAuthentication yes
     ServerAliveInterval 30
     ServerAliveCountMax 3
+    HostKeyAlias 100.114.83.59
+    ProxyCommand /usr/bin/python3 /home/cc/.ssh/resolve-device.py %h %p
+
 
 Host iStoreOS-t
-    HostName 100.114.83.59
+    HostName 10.126.126.6
     User root
     Port 22
     IdentityFile ~/.ssh/arch
@@ -102,7 +64,7 @@ Host iStoreOS-t
     ServerAliveCountMax 3
 
 Host immortalwrt
-    HostName 192.168.10.2
+    HostName immortalwrt.tailef319f.ts.net
     User root
     Port 22
     IdentityFile ~/.ssh/arch
@@ -110,9 +72,12 @@ Host immortalwrt
     PubkeyAuthentication yes
     ServerAliveInterval 30
     ServerAliveCountMax 3
+    HostKeyAlias 100.99.225.44
+    ProxyCommand /usr/bin/python3 /home/cc/.ssh/resolve-device.py %h %p
+
 
 Host immortalwrt-t
-    HostName 100.99.225.44
+    HostName 10.126.126.5
     User root
     Port 22
     IdentityFile ~/.ssh/arch
@@ -132,7 +97,7 @@ Host MyserverSH
     ServerAliveCountMax 3
 
 Host Mac
-    HostName 192.168.31.177
+    HostName FYXLdeMacBook-Air.local
     User fyxl
     Port 22
     IdentityFile ~/.ssh/arch
@@ -140,6 +105,9 @@ Host Mac
     PubkeyAuthentication yes
     ServerAliveInterval 30
     ServerAliveCountMax 3
+    HostKeyAlias 192.168.31.177
+    ProxyCommand /usr/bin/python3 /home/cc/.ssh/resolve-device.py %h %p
+
 
 Host myservert
     HostName 54.54.63.239
@@ -155,15 +123,19 @@ Host xiaomi
     HostName 192.168.31.1
     User root
     Port 22
-    IdentityFile ~/.ssh/arch
+    IdentityFile ~/.ssh/arch-xiaomi-rsa
     IdentitiesOnly yes
     PubkeyAuthentication yes
     ServerAliveInterval 30
     ServerAliveCountMax 3
 
+    HostKeyAlgorithms ssh-rsa
+    PubkeyAcceptedAlgorithms ssh-rsa
+    KexAlgorithms curve25519-sha256@libssh.org
+
 Host zk
     HostName 192.168.31.67
-    User kang_zhang
+    User xixi
     Port 22
     IdentityFile ~/.ssh/arch
     IdentitiesOnly yes
@@ -172,8 +144,111 @@ Host zk
     ServerAliveCountMax 3
 
 Host PKX110
-    HostName 192.168.31.90
+    HostName 192.168.31.4
     User u0_a405
+    Port 8022
+    IdentityFile ~/.ssh/arch
+    IdentitiesOnly yes
+    PubkeyAuthentication yes
+    ServerAliveInterval 30
+    ServerAliveCountMax 3
+
+Host n60 n60pro
+    HostName n60pro.lan
+    User root
+    HostKeyAlias n60pro-immortalwrt
+    Port 22
+    IdentityFile ~/.ssh/arch-n60-rsa
+    IdentitiesOnly yes
+    PubkeyAuthentication yes
+    ServerAliveInterval 30
+    ServerAliveCountMax 3
+
+Host temp
+    User 33948
+    Hostname 192.168.31.12
+    Port 22
+    IdentityFile ~/.ssh/arch
+    IdentitiesOnly yes
+    PubkeyAuthentication yes
+    ServerAliveInterval 30
+    ServerAliveCountMax 3
+
+Host US
+    User root
+    Hostname 192.227.186.187
+    Port 22
+    IdentityFile ~/.ssh/arch
+    PubkeyAuthentication yes
+    ServerAliveInterval 30
+    ServerAliveCountMax 3
+
+Host myserverla Myserverla
+    User root
+    HostName 154.21.195.105
+    Port 22
+    IdentityFile ~/.ssh/arch
+    IdentitiesOnly yes
+    PubkeyAuthentication yes
+    ServerAliveInterval 30
+    ServerAliveCountMax 3
+
+Host miniHK minihk
+    HostName 69.8.136.151
+    User root
+    Port 16559
+    IdentityFile ~/.ssh/arch
+    PubkeyAuthentication yes
+    ServerAliveInterval 30
+    ServerAliveCountMax 3
+
+Host akko
+    HostName 37.123.196.128
+    User root
+    Port 52683
+    IdentityFile ~/.ssh/arch
+    PubkeyAuthentication yes
+    ServerAliveInterval 30
+    ServerAliveCountMax 3
+
+Host f50
+    HostName 192.168.77.1
+    User root
+    ProxyJump n60
+    IdentityFile ~/.ssh/arch
+    IdentitiesOnly yes
+
+Host aliSH
+    HostName 139.196.243.200
+    User root
+    Port 22
+    IdentityFile ~/.ssh/arch
+    PubkeyAuthentication yes
+    ServerAliveInterval 30
+    ServerAliveCountMax 3
+
+Host JPnat
+    HostName 45.192.202.50
+    User root
+    Port 25733
+    IdentityFile ~/.ssh/arch
+    PubkeyAuthentication yes
+    ServerAliveInterval 30
+    ServerAliveCountMax 3
+
+Host PGP110 pgp110
+    HostName 10.126.126.12
+    User u0_a284
+    Port 8022
+    IdentityFile ~/.ssh/arch
+    IdentitiesOnly yes
+    PubkeyAuthentication yes
+    ServerAliveInterval 30
+    ServerAliveCountMax 3
+
+Host iPA2556 ipa2556
+    HostName 10.126.126.13
+    User u0_a308
     Port 8022
     IdentityFile ~/.ssh/arch
     IdentitiesOnly yes
